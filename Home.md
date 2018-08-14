@@ -31,8 +31,9 @@ websocket API 是交易所面向外部开发者提供的开发接口。
 
 ```
 1. 服务端域名与端口：
-   host:wss.coinsuper.com
-   port:443
+   host:apimqtt.coinsuper.com
+   port:1883
+   (注：Javascript中请使用host:apiwss.coinsuper.com,port:443,isSSL:true)
 2. 客户端ID：
    每个用户拥有自己的客户端ID，若不按以下规则，可能接收不了服务端推送的数据。
    客户端ID生成方式：md5(access_key) + md5(email) + md5(topic)
