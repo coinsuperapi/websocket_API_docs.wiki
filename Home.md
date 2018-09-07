@@ -39,9 +39,9 @@ websocket API 是交易所面向外部开发者提供的开发接口。
    每个用户拥有自己的客户端ID，若不按以下规则，可能接收不了服务端推送的数据。
    客户端ID生成方式：md5(access_key) + md5(email) + md5(topic)
    即：将自身的API access_key与email账号、订阅的完整topic分别做32位md5后进行拼接
-3. 订阅者用户名:
+3. 订阅者用户名(userName):
    api_subscriber
-4. 订阅者识别码:
+4. 订阅者识别码(userCode):
    da65be18f44b33b69603c39fd03ddf49
 5. 订阅topic:
    topic=$env$subTopic
