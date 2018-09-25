@@ -183,7 +183,7 @@ exchange_ha_prod_hk/api/ws/v1/market/orderBook/BTC_USD/0.01
 
  功能描述: 
 
-获取5分钟K线行情数据(每次推送1条数据)
+根据K线周期获取K线行情数据(每次推送1条数据)
 
  订阅topic: 
 
