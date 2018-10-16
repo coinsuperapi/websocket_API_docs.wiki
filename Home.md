@@ -110,7 +110,7 @@ $env/api/ws/v1/market/depth/$topicSymbol
 | bids         | 买盘深度数据                |
 | price        | 委托价格                  |
 | quantity     | 数量                    |
-| stepValue    | 步幅(保留项，默认为null，可忽略该项) |
+| stepValue    | 步幅(待移除字段，请忽略) |
 
  topic示例： 
 
@@ -163,7 +163,7 @@ $env/api/ws/v1/market/orderBook/$topicSymbol/$step
 | bids       | 买盘深度数据                               |
 | limitPrice | 委托价格,注：币币交易对精度为小数点后8位，法币交易对精度为小数点后两位 |
 | quantity   | 数量,注:精度为4位小数                         |
-| amount     | 累计(委托价格x数量),注：币币交易对精度为小数点后8位，法币交易对精度为小数点后两位|
+| amount     | 待移除字段，请忽略|
 
  topic示例： 
 
