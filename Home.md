@@ -235,7 +235,7 @@ exchange_ha_prod_hk/api/ws/v1/market/kline/BTC_USD/60000
 
  功能描述: 
 
-请求最新成交行情数据（每次最多推送20条）
+请求最新成交行情数据（每次最多推送50条）
 
  订阅topic: 
 
