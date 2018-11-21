@@ -14,6 +14,7 @@ websocket API 是交易所面向外部开发者提供的开发接口。
 | --------- | -------- | ----------- | ------ |
 | v1.0.0(β) | 20180726 | 新建文档        | liyong |
 | v1.0.1(β) | 20180809 | 调整host、port | liyong |
+| v1.0.2(β) | 20181107 | 新增用户私有数据订阅  | liyong |
 
 ------
 
@@ -30,6 +31,8 @@ websocket API 是交易所面向外部开发者提供的开发接口。
 
 #### 订阅参数约定
 
+##### 1.公共行情订阅参数
+
 ```
 1. 服务端域名与端口：
    host:apimqtt.coinsuper.com
@@ -43,6 +46,27 @@ websocket API 是交易所面向外部开发者提供的开发接口。
    api_subscriber
 4. 订阅者识别码(userCode):
    da65be18f44b33b69603c39fd03ddf49
+5. 订阅topic:
+   topic=$env$subTopic
+   其中$env=exchange_ha_prod_hk，$subTopic详见下方详细接口定义
+```
+
+##### 2.用户私有数据订阅参数
+
+```
+1. 服务端域名与端口：
+   host:apimqtt.coinsuper.com
+   port:1883
+   (注：Javascript中请使用host:apiwss.coinsuper.com,port:443,isSSL:true)
+2. 客户端ID：
+   clientId = $access_key
+   (注：1.$access_key是用户开通API权限后获得的access_key；2.同一clientId只能用于同一个连接，同一个连接可以订阅多个topic)
+3. 订阅者用户名(userName):
+   userName = api_private
+   (注："api_private"是固定值)
+4. 订阅者识别码(userCode):
+   userCode=$email+","+$timeStamp+","+$sign
+   (注：$sign=md5($access_key+","+$secret_key+","+$email+","+$timeStamp)， $email是用户的账户邮箱，$timeStamp是毫秒时间戳，$secret_key是用户开通API权限后获得的secret_key)
 5. 订阅topic:
    topic=$env$subTopic
    其中$env=exchange_ha_prod_hk，$subTopic详见下方详细接口定义
@@ -100,16 +124,16 @@ $env/api/ws/v1/market/depth/$topicSymbol
 
  推送字段说明: 
 
-| 字段名          | 描述                    |
-| ------------ | --------------------- |
-| symbol       | 交易对                   |
-| depthPercent | 深度百分比                 |
-| asksMinPrice | 卖一价                   |
-| bidsMaxPrice | 买一价                   |
-| asks         | 卖盘深度数据                |
-| bids         | 买盘深度数据                |
-| price        | 委托价格                  |
-| quantity     | 数量                    |
+| 字段名          | 描述            |
+| ------------ | ------------- |
+| symbol       | 交易对           |
+| depthPercent | 深度百分比         |
+| asksMinPrice | 卖一价           |
+| bidsMaxPrice | 买一价           |
+| asks         | 卖盘深度数据        |
+| bids         | 买盘深度数据        |
+| price        | 委托价格          |
+| quantity     | 数量            |
 | stepValue    | 步幅(待移除字段，请忽略) |
 
  topic示例： 
@@ -163,7 +187,7 @@ $env/api/ws/v1/market/orderBook/$topicSymbol/$step
 | bids       | 买盘深度数据                               |
 | limitPrice | 委托价格,注：币币交易对精度为小数点后8位，法币交易对精度为小数点后两位 |
 | quantity   | 数量,注:精度为4位小数                         |
-| amount     | 待移除字段，请忽略|
+| amount     | 待移除字段，请忽略                            |
 
  topic示例： 
 
@@ -275,6 +299,142 @@ exchange_ha_prod_hk/api/ws/v1/market/tickers/BTC_USD
 
 ```
 [{"symbol":"BTC/USD","price":"6089.34","quantity":"0.4337","action":"BUY","timestamp":1532623321348},{"symbol":"BTC/USD","price":"6088.84","quantity":"0.0010","action":"BUY","timestamp":1532607467417},{"symbol":"BTC/USD","price":"6088.84","quantity":"0.2197","action":"SELL","timestamp":1532606712073},{"symbol":"BTC/USD","price":"6311.06","quantity":"0.1760","action":"BUY","timestamp":1532590562930},{"symbol":"BTC/USD","price":"6311.06","quantity":"0.0010","action":"SELL","timestamp":1532590547420},{"symbol":"BTC/USD","price":"6311.50","quantity":"0.8951","action":"SELL","timestamp":1532587958810},{"symbol":"BTC/USD","price":"6314.70","quantity":"0.0158","action":"SELL","timestamp":1532398791628},{"symbol":"BTC/USD","price":"6674.89","quantity":"0.0008","action":"SELL","timestamp":1532090050033},{"symbol":"BTC/USD","price":"6674.89","quantity":"0.0801","action":"SELL","timestamp":1531987659236},{"symbol":"BTC/USD","price":"6674.87","quantity":"0.2954","action":"SELL","timestamp":1531987655248},{"symbol":"BTC/USD","price":"6674.85","quantity":"0.1632","action":"SELL","timestamp":1531987653252},{"symbol":"BTC/USD","price":"6674.83","quantity":"0.1153","action":"SELL","timestamp":1531987651953},{"symbol":"BTC/USD","price":"6674.80","quantity":"0.2112","action":"SELL","timestamp":1531987651001},{"symbol":"BTC/USD","price":"6674.74","quantity":"0.2580","action":"SELL","timestamp":1531987646413},{"symbol":"BTC/USD","price":"6674.72","quantity":"0.1417","action":"SELL","timestamp":1531987643644},{"symbol":"BTC/USD","price":"6674.67","quantity":"0.2332","action":"SELL","timestamp":1531987642840},{"symbol":"BTC/USD","price":"6674.61","quantity":"0.1909","action":"BUY","timestamp":1531987599048},{"symbol":"BTC/USD","price":"6674.56","quantity":"0.1510","action":"BUY","timestamp":1531987571826},{"symbol":"BTC/USD","price":"6674.56","quantity":"0.0946","action":"BUY","timestamp":1531118165770},{"symbol":"BTC/USD","price":"6674.49","quantity":"0.1612","action":"BUY","timestamp":1531118165685}]
+```
+
+#### 2.用户私有数据
+
+##### 2.1 用户账户资产变更
+
+ 功能描述: 
+
+订阅自身的账户变更后的资产数据。为了保障资金信息安全，资产变更推送接口需要在官方API技术群申请获批后才能正常使用。（请注意，该topic的推送数据有可能会漏推送或重复推送）
+
+ 订阅topic: 
+
+```
+$env/api/ws/personal/v1/asset/change/$email
+```
+
+ 请求参数: 
+
+| 字段名   | 填写类型 | 描述     |
+| ----- | ---- | ------ |
+| email | 必填   | 用户账户邮箱 |
+
+ 响应参数: 
+
+| 字段名       | 描述     |
+| --------- | ------ |
+| userNo    | 用户编号   |
+| email     | 用户账户邮箱 |
+| total     | 总余额    |
+| available | 可用余额   |
+| currency  | 资产名称   |
+| utcUpdate | 更新时间   |
+| timestamp | 查询时间   |
+
+ 请求示例： 
+
+```
+exchange_ha_prod_hk/api/ws/personal/v1/asset/change/demouser@demo.domain
+```
+
+ 推送示例: 
+
+```
+{"asset":[{"available":0.738763122563248000000000000000,"currency":"BTC","total":1.306763122563248000000000000000,"utcUpdate":1542786801575},{"available":3226.058257880000000000000000000000,"currency":"USD","total":3226.058257880000000000000000000000,"utcUpdate":1542786801518}],"email":"demouser@demo.domain","timestamp":1542786802283,"userNo":"1600000000000000000"}
+```
+
+##### 2.2 订单状态变更
+
+ 功能描述: 
+
+订阅用户订单状态变更数据（目前仅支持委托单新建及撤销两种状态的推送。请注意，该topic的推送数据有可能会漏推送或重复推送）
+
+ 订阅topic: 
+
+```
+$env/ws/personal/v1/order/change/$email
+```
+
+ 请求参数: 
+
+| 字段名   | 填写类型 | 描述     |
+| ----- | ---- | ------ |
+| email | 必填   | 用户账户邮箱 |
+
+ 响应参数: 
+
+| 字段名               | 描述                        |
+| ----------------- | ------------------------- |
+| symbol            | 交易对                       |
+| orderNo           | 委托单号                      |
+| quantity          | 委托数量                      |
+| quantityRemaining | 剩余数量                      |
+| priceLimit        | 委托价格                      |
+| action            | 交易类型 BUY-买,SELL-卖         |
+| priceAverage      | 成交均价                      |
+| amount            | 委托金额                      |
+| amountRemaining   | 剩余金额                      |
+| fee               | 手续费                       |
+| state             | 委托单状态  NEW:新建，CANCEL: 已撤销 |
+| utcCreate         | 委托时间戳(毫秒级)                |
+| utcUpdate         | 更新时间戳(毫秒级)                |
+
+ 请求示例： 
+
+```
+exchange_ha_prod_hk/ws/personal/v1/order/change/demouser@demo.domain
+```
+
+ 推送示例: 
+
+```
+{"action":"SELL","amount":"0.00000000","amountRemaining":"0.00000000","fee":"0.00004200","orderNo":"1616391691960328193","orderType":"MKT","priceAverage":"1234.56000000","priceLimit":"1234.56000000","quantity":"100.00000000","quantityRemaining":"99.97894000","state":"CANCEL","symbol":"ETC/BTC","utcCreate":"1541511242411","utcUpdate":"1541511806925"}
+```
+
+##### 2.3 订单成交信息
+
+ 功能描述: 
+
+订阅用户的订单成交信息（请注意，该topic的推送数据有可能会漏推送或重复推送）
+
+ 订阅topic: 
+
+```
+$env/ws/personal/v1/trade/change/$email
+```
+
+ 请求参数: 
+
+| 字段名   | 填写类型 | 描述     |
+| ----- | ---- | ------ |
+| email | 必填   | 用户账户邮箱 |
+
+ 响应参数: 
+
+| 字段名       | 描述                         |
+| --------- | -------------------------- |
+| dealNo    | 交易单号                       |
+| orderNo   | 委托单号                       |
+| orderType | 委托单类型 MKT-市价，LMT-限价        |
+| symbol    | 交易对                        |
+| matchType | 匹配类型：MAKER-被动匹配，TAKER-主动匹配 |
+| utcDeal   | 交易时间(时间戳)                  |
+| quantity  | 交易数量                       |
+| price     | 交易价格                       |
+| action    | 交易类型 BUY-买,SELL-卖          |
+
+ 请求示例： 
+
+```
+exchange_ha_prod_hk/ws/personal/v1/trade/change/demouser@demo.domain
+```
+
+ 推送示例: 
+
+```
+{"action":"BUY","dealNo":"1616392748072460289","matchType":"TAKER","orderNo":"1616392747273428993","orderType":"MKT","price":"1234.56000000","quantity":"0.00081000","symbol":"ETC/BTC","utcDeal":"1541512249094"}
 ```
 
 
